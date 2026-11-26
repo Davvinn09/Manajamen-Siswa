@@ -1,63 +1,92 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { Users, GraduationCap, TrendingUp, AlertTriangle } from "lucide-react";
+import StatCard from "@/components/dashboard/StatCard";
+import SiswaChart from "@/components/dashboard/SiswaChart";
+import GenderRatioChart from "@/components/dashboard/GenderRatioChart";
+import TrenPelanggaran from "@/components/dashboard/TrenPelanggaran";
+import TingkatPelanggaran from "@/components/dashboard/TingkatPelanggaran";
+import TopPelanggaran from "@/components/dashboard/TopPelanggaran";
+
+const siswaPerKelas = [
+  { nama_kelas: "XI RPL 1", laki_laki: 3, perempuan: 2 },
+  { nama_kelas: "XI RPL 2", laki_laki: 2, perempuan: 1 },
+  { nama_kelas: "XII RPL 1", laki_laki: 1, perempuan: 1 },
+];
+
+const genderRatio = [
+  { name: "Laki-laki", value: 6 },
+  { name: "Perempuan", value: 4 },
+];
+
+const trenPelanggaran = [
+  { month: "2025-06", violations: 4, resolved: 0 },
+  { month: "2025-07", violations: 4, resolved: 0 },
+  { month: "2025-08", violations: 4, resolved: 0 },
+  { month: "2025-09", violations: 4, resolved: 0 },
+  { month: "2025-10", violations: 7, resolved: 2 },
+  { month: "2025-11", violations: 0, resolved: 0 },
+];
+
+const tingkatPelanggaran = [
+  { severity: "Ringan", count: 36, color: "#10b981" },
+  { severity: "Sedang", count: 25, color: "#3b82f6" },
+  { severity: "Berat", count: 8, color: "#ef4444" },
+];
+
+const topPelanggaran = [
+  { name: "XI RPL 1", count: 36 },
+  { name: "XI RPL 2", count: 21 },
+  { name: "XII RPL 1", count: 12 },
+];
+
+export default function DashboardPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="p-6 space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold">Dashboard</h1>
+        <p className="text-muted-foreground">Ringkasan data manajemen siswa</p>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <StatCard
+          title="Siswa"
+          value={10}
+          icon={Users}
+          color="blue"
+          subtitle="Siswa aktif"
+          badge="Aktif"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Adhitya Davin Nugroho{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              Kelas XI-C
-            </code>{" "}
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Jangan takut gagal karena kegagalan adalah langkah menuju
-            keberhasilan{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            ></a>{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            ></a>{" "}
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <StatCard
+          title="Kelas"
+          value={4}
+          icon={GraduationCap}
+          color="green"
+          subtitle="Kelas aktif"
+        />
+        <StatCard
+          title="Rata-rata/Kelas"
+          value={3}
+          icon={TrendingUp}
+          color="orange"
+          subtitle="Siswa per kelas"
+        />
+        <StatCard
+          title="Pelanggaran"
+          value={69}
+          icon={AlertTriangle}
+          color="red"
+          subtitle="Total pelanggaran"
+        />
+      </div>
+
+      <div className="space-y-6">
+        <SiswaChart data={siswaPerKelas} />
+        <GenderRatioChart data={genderRatio} />
+        <TrenPelanggaran data={trenPelanggaran} />
+        <TingkatPelanggaran data={tingkatPelanggaran} />
+        <TopPelanggaran data={topPelanggaran} />
+      </div>
     </div>
   );
 }

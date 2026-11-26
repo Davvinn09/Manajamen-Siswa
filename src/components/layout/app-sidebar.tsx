@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Calendar,
   Home,
@@ -10,8 +10,14 @@ import {
   Search,
   Settings,
   LucideIcon,
+  LogIn,
+  LogOut,
   Mail,
+  UserPlus,
+  UserRound,
 } from "lucide-react";
+
+import { clearSession, getSession, type Session } from "@/lib/auth";
 
 import {
   Sidebar,
@@ -63,10 +69,31 @@ const items: SidebarItem[] = [
     url: "/settings",
     icon: Settings,
   },
+  {
+    title: "Login",
+    url: "/auth/login",
+    icon: LogIn,
+  },
+  {
+    title: "Register",
+    url: "/auth/register",
+    icon: UserPlus,
+  },
 ];
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [session, setSession] = React.useState<Session | null>(null);
+
+  React.useEffect(() => {
+    setSession(getSession());
+  }, []);
+
+  const handleLogout = () => {
+    clearSession();
+    router.push("/auth/login");
+  };
 
   return (
     <Sidebar collapsible="icon">
@@ -116,7 +143,24 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="border-t p-2">
-        {/* Tempat untuk profil pengguna atau tombol logout */}
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <div className="flex items-center gap-2 overflow-hidden px-2 py-1.5 group-data-[collapsible=icon]:hidden">
+              <UserRound className="size-4 shrink-0 text-muted-foreground" />
+              <span className="truncate text-sm text-muted-foreground">
+                {session?.email ?? "Guest"}
+              </span>
+            </div>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton onClick={handleLogout} tooltip="Logout">
+              <LogOut className="size-4.5 align-middle text-muted-foreground/90" />
+              <span className="truncate font-medium text-sm leading-[1.125rem]">
+                Logout
+              </span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
   );
